@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/* The BB Wheels colours: navy #081C41, royal #0245B8, bright #0056C5.
+   Redefining Tailwind's scales here recolours every page from one place. */
+@theme {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+
+  --color-sky-50: #eff5fe;
+  --color-sky-100: #dde9fc;
+  --color-sky-200: #bcd3f7;
+  --color-sky-300: #8bb2ee;
+  --color-sky-400: #4d88e0;
+  --color-sky-500: #0056c5;
+  --color-sky-600: #0245b8;
+  --color-sky-700: #023a9b;
+  --color-sky-800: #072d74;
+  --color-sky-900: #081c41;
+  --color-sky-950: #051330;
+
+  --color-blue-50: #eff5fe;
+  --color-blue-100: #dde9fc;
+  --color-blue-600: #0056c5;
+  --color-blue-700: #0245b8;
+
+  --color-indigo-50: #eef1fd;
+  --color-indigo-100: #dfe4fb;
+  --color-indigo-600: #2f49b8;
+
+  --color-slate-50: #f5f9ff;
+  --color-slate-100: #eaf1fb;
+  --color-slate-200: #d7e2f2;
+  --color-slate-300: #bccbe1;
+  --color-slate-400: #6a7b99;
+  --color-slate-500: #566786;
+  --color-slate-600: #435473;
+  --color-slate-700: #2b3d5f;
+  --color-slate-800: #142a53;
+  --color-slate-900: #081c41;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-slate-50);
+  color: var(--color-slate-900);
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom clean scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #eaf1fb;
+}
+::-webkit-scrollbar-thumb {
+  background: #bccbe1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8bb2ee;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #d7e2f2;
+}
+
+.badge-open {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.badge-closing {
+  background-color: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.badge-awarded {
+  background-color: #eff5fe;
+  color: #023a9b;
+  border: 1px solid #bcd3f7;
+}
+
+.badge-shortlisted {
+  background-color: #eef1fd;
+  color: #2f49b8;
+  border: 1px solid #cdd6f8;
+}
