@@ -4,6 +4,13 @@ import type { KycApplication, KycDocumentKind, KycReview, KycStatus, Notificatio
 /** Empty when the backend is part of this site, as on Vercel. */
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? '').replace(/\/$/, '');
 
+/** What the home page shows without a login. */
+export interface HomeInfo {
+  loads: (Pick<FreightLoad, 'id' | 'material' | 'pickup' | 'dropoff' | 'total_tonnes' | 'booked_tonnes' | 'min_tonnes' | 'rate_per_tonne' | 'ready_date' | 'road_km'> & { uses_passes: boolean })[];
+  open_loads: number;
+  fee_per_tonne: number;
+}
+
 /** An error from the backend. The message is written for the user. */
 export class ApiError extends Error {
   constructor(message: string, readonly status: number, readonly code: string) {
@@ -313,6 +320,7 @@ export const api = {
   login: (email: string, password: string) => post<{ token: string }>('/api/login', { email, password }),
   sendLoginCode: (phone: string) => post<void>('/api/login/code', { phone }),
   loginWithCode: (phone: string, code: string) => post<{ token: string }>('/api/login/phone', { phone, code }),
+  getHome: () => request<HomeInfo>('/api/home'),
   logout: () => post<void>('/api/logout'),
   checkGstin: (gstin: string) =>
     post<{ problem: string } | { problem: null; pan: string; state: string }>('/api/tax-id/check', { gstin }),

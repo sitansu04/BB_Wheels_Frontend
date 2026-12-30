@@ -24,10 +24,10 @@ const DEMO_LOGINS: Record<AppRole, [email: string, label: string][]> = {
 const DEMO_MORE: Record<AppRole, [name: string, label: string]> = { industry: ['loader', 'Load owner {number}'], vendor: ['transporter', 'Transporter {number}'] };
 const DEMO_NUMBERS = Array.from({ length: 10 }, (_, i) => i + 1);
 
-export function Login() {
+export function Login({ startAs = 'industry' }: { startAs?: AppRole }) {
   const { signIn } = useAuth();
   const { t } = useLanguage();
-  const [role, setRole] = useState<AppRole>('industry');
+  const [role, setRole] = useState<AppRole>(startAs);
   const [byEmail, setByEmail] = useState(false);
   const useOtp = role === 'vendor' && !byEmail;
   const [email, setEmail] = useState('');

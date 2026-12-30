@@ -10,11 +10,11 @@ import type { NotificationItem } from '@/lib/types';
 import { AccountChecks } from './AccountChecks';
 import { Approvals } from './Approvals';
 import { CompanyChecks } from './CompanyChecks';
-import Hero from './Hero';
+import Home from './Home';
 import { inr, languageNames, setLanguage, useLanguage, type Language } from './i18n';
 import { BookForm, LoadCard, OwnerLoad, PostLoad } from './Loads';
 import { PlaceInput } from './PlaceInput';
-import { Login, ROLES, TransporterDetails, type AppRole } from './Login';
+import { ROLES, TransporterDetails, type AppRole } from './Login';
 import { card, danger, Empty, ErrorText, field, focus, Fold, hasEnded, Label, left, pickupPoint, plain, primary, secondary, useAction } from './shared';
 import { ControlContext } from './Passes';
 import { SiteSetup, TruckSetup } from './Setup';
@@ -32,20 +32,8 @@ export default function FreightApp() {
       {languageNames.map(([key, name]) => <option key={key} value={key}>{name}</option>)}
     </select>
   );
-  if (!user) {
-    return (
-      <div lang={language} className="bg-slate-900">
-        <div className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6">
-          <div className="flex items-center justify-between gap-3"><p className="text-xl font-bold text-white">BB Wheels</p>{picker}</div>
-          <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-            {/* On phones the login comes first, so nobody has to scroll to it. */}
-            <div className="order-2 lg:order-1 lg:pt-4"><Hero /></div>
-            <div className="order-1 lg:order-2">{isLoading ? <p className="text-sky-100">{t('Loading…')}</p> : <Login />}</div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  if (isLoading) return <div lang={language} className="min-h-[70vh] bg-slate-900 px-6 py-10 text-sky-100">{t('Loading…')}</div>;
+  if (!user) return <Home />;
   return (
     <div lang={language}>
       <header className="bg-slate-900 text-white">

@@ -12,7 +12,7 @@ export function SiteFooter() {
   const { language, t } = useLanguage();
   return (
     <footer lang={language} className="border-t border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-slate-600 sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-slate-600 sm:px-6 lg:px-8">
         <p>© 2026 BB Wheels</p>
         <Link href="/terms" className="inline-flex min-h-11 items-center font-semibold text-sky-700 underline">{t('Terms')}</Link>
       </div>

@@ -55,7 +55,7 @@ export default function VerificationPage() {
     <><PageHeader /><div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">{children}</div></>
   );
 
-  if (!isLoading && !user) return shell(<p>Please sign in to verify your business. <Link className="font-semibold text-sky-600 underline" href="/">Log in</Link></p>);
+  if (!isLoading && !user) return shell(<p>Please sign in to verify your business. <Link className="font-semibold text-sky-600 underline" href="/?login">Log in</Link></p>);
   if (user?.role === 'admin') return shell(<p>Administrator accounts do not need business verification.</p>);
   if (!kyc) return shell(error ? <ErrorNote text={error} /> : <p className="flex items-center gap-2 text-slate-600"><LoaderCircle className="w-5 h-5 animate-spin" /> Loading your verification…</p>);
 

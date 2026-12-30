@@ -16,7 +16,7 @@ export default function ProfileLayout({ children }: { children: ReactNode }) {
     <div lang={language}>
     <PageHeader />
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      {!user ? <p className="text-slate-700">{isLoading ? t('Loading…') : <>{t('Please log in to see your profile.')} <Link href="/" className="font-semibold text-sky-700 underline">{t('Log in')}</Link></>}</p> : (
+      {!user ? <p className="text-slate-700">{isLoading ? t('Loading…') : <>{t('Please log in to see your profile.')} <Link href="/?login" className="font-semibold text-sky-700 underline">{t('Log in')}</Link></>}</p> : (
         <>
           <h1 className="text-2xl font-bold text-slate-900">{t('My profile')}</h1>
           <p className="mt-1 text-slate-600">{user.company}</p>

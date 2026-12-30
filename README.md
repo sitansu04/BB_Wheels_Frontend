@@ -25,7 +25,7 @@ If the backend's address changes, change `LIVE_API` in `next.config.mjs` or set 
 | Folder | What is in it |
 |---|---|
 | `src/app` | Pages: home, register, verification, profile, driver phone, terms |
-| `src/wheels` | The BB Wheels screens and the Hindi texts (`hi.ts`) |
+| `src/wheels` | The home page (`Home.tsx`), the BB Wheels screens and the Hindi texts (`hi.ts`) |
 | `src/components` | Shared parts |
 | `src/lib` | Calls to the API and sign-in |
 
